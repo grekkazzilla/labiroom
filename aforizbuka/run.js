@@ -16,7 +16,7 @@ function run(){
  A_pressed=[];
  hideG('btnNext');
  IS_lock=false;
- if(G_spin.isOn===false) animSpin(true);   // spinner for the async phrase fetch
+ if(G_spin.isOn===false) G_spin.anim(true);   // spinner for the async phrase fetch
  reqPhrase();
  saveState();   // reqPhrase sets N_curr_phrase synchronously, so the new phrase gets stored
 }
@@ -98,7 +98,7 @@ function putPhrase(sPhrase,sWho,bNoAnim,bStayLocked){
   }
  }
  requestAnimationFrame(function(){
-  stopSpin();
+  G_spin.stop();
   centerPhrase();
   if(bNoAnim){ // restored mid-round: the phrase is shown as is, without any flight
    G_phrase.gInner.style.visibility='visible';
@@ -134,7 +134,7 @@ function putPhrase(sPhrase,sWho,bNoAnim,bStayLocked){
   var aText=G_phrase.gInner.getElementsByTagName('text');
   for(var j=0;j<aText.length;j++){
    var txtPhrase=aText[j];
-   var ptJaw=transformPointBetweenElements(SVG_arena,txtPhrase,233,243);
+   var ptJaw=transformPointBetweenElements(G_root,txtPhrase,233,243);
    var tspans=txtPhrase.getElementsByTagName('tspan');
    // 1st loop : measuring only, no moving
    var positions=[];
