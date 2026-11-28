@@ -15,3 +15,18 @@ left:0;
 top:3px;
 }
 #game-board{margin-bottom:18px;}
+@font-face {
+  font-family: 'PlayfairDisplayItalic';
+  src: url('PlayfairDisplay-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+svg text,
+svg tspan {
+  font-family: 'PlayfairDisplayItalic', serif;
+  font-weight: bold;
+  letter-spacing: 1px;
+  word-spacing: normal;
+  font-style:normal;
+}
+

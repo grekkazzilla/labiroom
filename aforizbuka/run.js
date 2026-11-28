@@ -45,8 +45,8 @@ function reqPhrase(nForce,bNoAnim,bStayLocked){
   putPhrase(sPhrase,sWho,bNoAnim,bStayLocked);
  }).catch(err=>{
   console.error('reqPhrase error:',err);
-  stopSpin();      // don't leave the spinner spinning forever
-  IS_lock=false;
+  //stopSpin();      // don't leave the spinner spinning forever
+  //IS_lock=false;
  });
 }
 // ***** run.js : show the phrase on the screen and set it up for animation
@@ -75,6 +75,7 @@ function putPhrase(sPhrase,sWho,bNoAnim,bStayLocked){
    spn.chr=chr;
    spn.textContent=chr;
    spn.style.fontSize='28px';
+   //spn.style.fontStyle='italic';
    txt.appendChild(spn);
    aWordTspans.push(spn);
   }

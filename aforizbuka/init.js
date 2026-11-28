@@ -45,7 +45,7 @@ downloadImages(
   jumpG(G_spin,462,78,true);
   SVG_arena.appendChild(G_spin);
   //
-  G_phrase=getG(G_root,320,50,1,true);
+  G_phrase=getG(G_root,320,50,1,true,'gPhrase');
   G_phrase.w=385;
   G_phrase.h=199;
   getRct(G_phrase,0,0,G_phrase.w,G_phrase.h,20,'transparent','#eee8aa',0);
@@ -63,7 +63,6 @@ downloadImages(
    getRct(btn,0,0,w,h,5,'transparent','url(#grdPale)',1);
    var txt=getTxt(A_char[i],btn,w/2,h/2-2,'#000','middle');
    txt.style.fontSize='28px';
-   txt.style.fontStyle='italic';
    c++;
    if(i==16){
     x=(w+m)/2;
@@ -84,14 +83,13 @@ downloadImages(
   for(var i=0;i<3;i++){
    var spn=getSVG(txt,'tspan');
    spn.textContent='• ';
-   spn.style.fontSize='45px';
+   spn.style.fontSize='35px';
   }
   // btn next
   var btn=getG(G_root,435,240,1,false,'btnNext');
-  getRct(btn,0,0,150,35,5,'transparent','#fff',1);
-  txt=getTxt('дальше >',btn,75,16,'url(#grdPale)','middle');
+  getRct(btn,0,0,150,35,5,'transparent','#eee8aa',1);
+  txt=getTxt('дальше >',btn,75,18,'url(#grdPale)','middle');
   txt.style.fontSize='28px';
-  txt.style.fontStyle='italic';
   btn.onclick=run;
   btn.style.cursor='pointer';
   // restore the saved state, or start a fresh game if there is none
