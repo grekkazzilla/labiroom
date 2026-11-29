@@ -2,7 +2,7 @@
 var IS_lock=true;
 const A_char=['а','б','в','г','д','е','ё','ж','з','и','й','к','л','м','н','о','п','р','с','т','у','ф','х','ц','ч','ш','щ','ъ','ы','ь','э','ю','я'];
 let G_phrase=null;
-const N_max_phrase=12;
+const N_max_phrase=21;
 let N_curr_phrase=undefined;
 var A_unguessed=[];
 for(var i=0;i<=N_max_phrase;i++) A_unguessed.push(i+'');
