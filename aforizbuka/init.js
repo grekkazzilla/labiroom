@@ -43,7 +43,7 @@ downloadImages(
   $$(G_spin,'path').setAttribute('fill',clr);
   $$(G_spin,'path').setAttribute('stroke',clr);
   jumpG(G_spin,462,78,true);
-  SVG_arena.appendChild(G_spin);
+  G_root.appendChild(G_spin);
   //
   G_phrase=getG(G_root,320,50,1,true,'gPhrase');
   G_phrase.w=385;

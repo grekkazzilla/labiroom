@@ -151,6 +151,7 @@ function getInit(){
  getPath(G_score,0,0,0,'transparent','none',0,'');
  getPath(G_score,0,0,0,'transparent','none',0,'');
  G_score.style.cursor='pointer';
+ // ***** turn screen pic	
 }
 
 function loadScript(url){

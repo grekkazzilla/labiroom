@@ -315,7 +315,7 @@ function wonGame(c,isSet){
   saveState();
  }
  c++;
- if(c<4){setTimeout(function(){wonGame(c,false);},400);}
+ if(c<4){setTimeout(function(){wonGame(c,false);},250);}
  else{
   IMG_JawOpen.style.visibility='hidden';
   var aText=G_phrase.gInner.getElementsByTagName('text');
