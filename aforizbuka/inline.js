@@ -19,9 +19,11 @@ FNC_fs=function(){
  if(IS_fs===true){
   document.documentElement.style.background='radial-gradient(circle at center, white 0%, white 70%, #eee8aa 100%)';
   SVG_arena.style.overflow='visible';
+  showG('picTurn')
  }
  else{
   document.documentElement.style.background='';
   SVG_arena.style.overflow='hidden';
+  hideG('picTurn')
  }
 }
