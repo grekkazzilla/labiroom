@@ -327,11 +327,10 @@ function getPaint(dfs){
 /* this line should be inserted in the css file for the svg.fs class:  
  svg.fs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100vw;height:100dvh;margin:0 !important;}
  */
-
-/*
 IS_fs=false;
 let FNC_fs=function(){}
 function getFS(){
+ window.scrollTo(0, 0);
  IS_fs=true;
  document.body.insertBefore(SVG_arena,$$(document,'header'));
  setTimeout(function(){
@@ -340,7 +339,7 @@ function getFS(){
   else if(elem.webkitRequestFullscreen){elem.webkitRequestFullscreen();}
   else if(elem.msRequestFullscreen){elem.msRequestFullscreen();}
   window.scrollTo({top:0,behavior:'auto'});
- },100);
+ },10);
 }
 document.addEventListener('fullscreenchange',()=>{
  const arr=[...document.querySelectorAll('header,main,footer')].filter(el=>el!==undefined);
@@ -351,6 +350,7 @@ document.addEventListener('fullscreenchange',()=>{
   SVG_arena.style.height='';   // ← class .fs takes over control
   document.body.style.height='95vh';
   document.body.style.padding='0';
+  requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
   IS_fs=true;
  }
  else{
@@ -368,90 +368,6 @@ document.addEventListener('fullscreenchange',()=>{
  }
  FNC_fs();
 });
-*/
-
-let IS_fs = false;
-let FNC_fs = function(){};
-
-/* find the elements that get hidden in fullscreen */
-function getChrome(){
-  return [...document.querySelectorAll('header,main,footer')];
-}
-
-/* fade helper: make sure the browser notices opacity before we change it */
-function fade(el, to){
-  el.style.opacity = to;
-}
-
-function getFS(){
-  document.documentElement.scrollTop = 0;
-  document.body.insertBefore(SVG_arena, $$(document,'header'));
-  const elem = document.documentElement;
-  if (elem.requestFullscreen){ elem.requestFullscreen(); }
-  else if (elem.webkitRequestFullscreen){ elem.webkitRequestFullscreen(); }
-  else if (elem.msRequestFullscreen){ elem.msRequestFullscreen(); }
-}
-
-function onFSChange(){
-  const chrome = [...document.querySelectorAll('header,main,footer')];
-  const entering = !!(document.fullscreenElement ||
-                      document.webkitFullscreenElement ||
-                      document.msFullscreenElement);
-
-  if (entering){
-    /* 1. гасим ВСЁ: и обвязку страницы, и арену */
-    chrome.forEach(el => fade(el, '0'));
-    fade(SVG_arena, '0');
-
-    /* 2. после затухания прячем обвязку и разворачиваем арену (она ещё невидима) */
-    setTimeout(() => {
-      chrome.forEach(el => { if (el) el.style.display = 'none'; });
-      SVG_arena.classList.add('fs');
-      SVG_arena.style.width  = '';
-      SVG_arena.style.height = '';
-      document.body.style.height  = '95vh';
-      document.body.style.padding = '0';
-      IS_fs = true;
-      FNC_fs();
-
-      /* 3. проявляем арену — обязательно двойной rAF,
-            чтобы браузер успел зафиксировать opacity:0 */
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => fade(SVG_arena, '1'))
-      );
-    }, 250);
-  }
-  else {
-    fade(SVG_arena, '0');
-    setTimeout(() => {
-      chrome.forEach(el => { if (el) el.style.display = ''; });
-      SVG_arena.classList.remove('fs');
-      if (SVG_arena.isMaxWH === true){
-        SVG_arena.style.maxWidth  = SVG_arena.sMaxW;
-        SVG_arena.style.maxHeight = SVG_arena.sMaxH;
-      }
-      document.body.style.height  = '';
-      document.body.style.padding = '10px';
-      $('game-board').insertBefore(SVG_arena, $('full-screen'));
-      IS_fs = false;
-      FNC_fs();
-
-      requestAnimationFrame(() =>
-        requestAnimationFrame(() => {
-          chrome.forEach(el => { if (el) el.style.opacity = ''; });
-          fade(SVG_arena, '1');
-        })
-      );
-    }, 200);
-  }
-}
-
-
-document.addEventListener('fullscreenchange', onFSChange);
-document.addEventListener('webkitfullscreenchange', onFSChange);
-document.addEventListener('MSFullscreenChange', onFSChange);
-
-
 
 // ***** DrawSVG.js : zoom
 function setZoom(){
