@@ -23,6 +23,26 @@ div.images-inline img{display:inline;}
 p img,li img,
 figure img{width:100%;max-width:500px;height:auto;margin-left:auto;margin-right:auto;display:block;}
 
+p.note{
+  position: relative;
+  box-sizing: border-box;
+  padding: 8px 12px 8px 46px;
+  min-height: 52px;
+  color: #808080;
+}
+p.bulb::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  background: url('../assets/bulb.svg') left center / contain no-repeat;
+  border: 1px solid #c0c0c0;
+  border-radius:5px;
+  opacity:65%;
+}
+
 a,a:link,a:visited,a:hover,a:active,a:focus{text-decoration:underline;outline:none;color:#bdb76d;}
 a:hover{color:orange;}
 div.jump-to-page a{display:block;}
