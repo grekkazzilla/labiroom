@@ -338,7 +338,7 @@ function getFS(){
   else if(elem.webkitRequestFullscreen){elem.webkitRequestFullscreen();}
   else if(elem.msRequestFullscreen){elem.msRequestFullscreen();}
   window.scrollTo({top:0,behavior:'auto'});
- },10);
+ },100);
 }
 document.addEventListener('fullscreenchange',()=>{
  const arr=[...document.querySelectorAll('header,main,footer')].filter(el=>el!==undefined);
