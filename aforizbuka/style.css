@@ -29,4 +29,6 @@ svg tspan {
   letter-spacing: 0.04em;
   word-spacing: normal;
 }
+#btnNext:hover text{fill:white;}
+#btnNext:hover rect{stroke:white;}
 

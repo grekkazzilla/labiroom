@@ -235,7 +235,7 @@ function getGrid(gRoot,w,h,nGrid,clr){
  for(var i=0;i<h+1;i=i+nGrid) getLin(gRoot,0,i,w,i,clr,1);
 }
 
-function getPic(id,gRoot,x,y,w,h,aPicData,aFrameStyle,isOn,d){
+/*function getPic(id,gRoot,x,y,w,h,aPicData,aFrameStyle,isOn,d){
  // aPicData   : [z,fill,stroke,width]
  // aFrameData : [fill,stroke,width,corner]
  var g=getG(gRoot,x,y,1,isOn);
@@ -256,11 +256,11 @@ function getPic(id,gRoot,x,y,w,h,aPicData,aFrameStyle,isOn,d){
   pth.setAttribute('transform','translate('+pth.x+','+pth.y+') scale('+pth.z+')');
  }
  return g;
-}
+}*/
 
-function midG(arg){
+/*function midG(arg){
  if(typeof arg=='string') arg=document.getElementById(arg);
  if(arg.x===null) arg.x=(arg.parentNode.w-arg.getBBox().width*arg.z)/2;
  if(arg.y===null) arg.y=(arg.parentNode.h-arg.getBBox().height*arg.z)/2;
  arg.setAttribute('transform','translate('+arg.x+','+arg.y+') scale('+arg.z+')');
-}
+}*/

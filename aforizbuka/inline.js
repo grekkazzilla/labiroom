@@ -16,6 +16,12 @@ const G_spin=getSpin(G_root,'url(#grdBtn)',1,3,W,H,false);
 G_spin.anim(true);
 $('full-screen').onclick=function(){getFS();};
 FNC_fs=function(){
- if(IS_fs===true) document.documentElement.style.background='radial-gradient(circle at center, white 0%, white 70%, #eee8aa 100%)';
- else document.documentElement.style.background='';
+ if(IS_fs===true){
+  document.documentElement.style.background='radial-gradient(circle at center, white 0%, white 70%, #eee8aa 100%)';
+  SVG_arena.style.overflow='visible';
+ }
+ else{
+  document.documentElement.style.background='';
+  SVG_arena.style.overflow='hidden';
+ }
 }

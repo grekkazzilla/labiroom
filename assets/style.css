@@ -7,7 +7,7 @@ header,main,footer{max-width:700px;margin:0 auto;}
 h1{font-size:20px;background:#bdb76d;padding:5px 10px;color:#fff;border-radius:7px;}
 h2{font-size:19px;border:1.5px solid #bdb76d;padding:2px 10px;color:#bdb76d;border-radius:7px;}
 
-svg{display:block;margin:0 auto 10px auto;border:0px solid #c0c0c0;}
+svg{display:block;margin:0 auto 10px auto;border:0px solid #c0c0c0;overflow:hidden;}
 svg.fs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100vw;height:100dvh;margin:0 !important;}
 
 button{padding:0 5px 0 5px;}
