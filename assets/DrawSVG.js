@@ -327,6 +327,8 @@ function getPaint(dfs){
 /* this line should be inserted in the css file for the svg.fs class:  
  svg.fs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100vw;height:100dvh;margin:0 !important;}
  */
+
+/* OLD VERSION
 IS_fs=false;
 let FNC_fs=function(){}
 function getFS(){
@@ -367,6 +369,64 @@ document.addEventListener('fullscreenchange',()=>{
   IS_fs=false;
  }
  FNC_fs();
+});*/
+
+IS_fs=false;
+let FNC_fs=function(){}
+
+function getFS(){
+  //window.scrollTo(0,0);
+  setTimeout(function(){
+    const elem=document.documentElement;
+    if(elem.requestFullscreen){elem.requestFullscreen();}
+    else if(elem.webkitRequestFullscreen){elem.webkitRequestFullscreen();}
+    else if(elem.msRequestFullscreen){elem.msRequestFullscreen();}
+  },100);
+}
+
+document.addEventListener('fullscreenchange',()=>{
+ const arr=[...document.querySelectorAll('header,main,footer')];
+ if(document.fullscreenElement){
+  arr.forEach(el=>{if(el)el.style.opacity='0'});
+  SVG_arena.style.opacity='0';
+  setTimeout(()=>{
+   document.body.insertBefore(SVG_arena,$$(document,'header'));
+   arr.forEach(el=>{if(el){el.style.display='none';el.style.opacity=''}});
+   SVG_arena.classList.add('fs');
+   SVG_arena.style.width='';
+   SVG_arena.style.height='';
+   document.body.style.height='95vh';
+   document.body.style.padding='0';
+   IS_fs=true;
+   requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+     SVG_arena.style.opacity='1';
+     FNC_fs();                       // ← сюда
+   }));
+  },200);
+ }
+ else{
+  SVG_arena.style.opacity='0';
+  setTimeout(()=>{
+   arr.forEach(el=>{if(el){el.style.display='';el.style.opacity='0'}});
+   SVG_arena.classList.remove('fs');
+   if(SVG_arena.isMaxWH===true){
+    SVG_arena.style.maxWidth=SVG_arena.sMaxW;
+    SVG_arena.style.maxHeight=SVG_arena.sMaxH;
+   }
+   document.body.style.height='';
+   document.body.style.padding='10px';
+   $('game-board').insertBefore(SVG_arena,$('full-screen'));
+   IS_fs=false;
+   requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{
+     arr.forEach(el=>{if(el)el.style.opacity=''});
+     SVG_arena.style.opacity='1';
+     FNC_fs();                       // ← и сюда
+   }));
+  },200);
+ }
+ /* FNC_fs(); — эту строку из конца обработчика убираем */
 });
 
 // ***** DrawSVG.js : zoom

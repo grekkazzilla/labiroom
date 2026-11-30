@@ -154,3 +154,9 @@ footer div{font-size:20px;}
 #head-with-gears,#head-with-brain{width:80px;height:80px;display:inline;}
 #head-with-gears{margin-right:10px;}
 #write-a-mail-button{width:60px;height:50px;display:block;}
+
+/* in coop with js fading full screen */
+header, main, footer, #play-arena {   /* id арены — ваш реальный */
+  transition: opacity .2s ease;
+}
+
