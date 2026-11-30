@@ -14,7 +14,8 @@ const G_root=$('arena-root');
 getPaint(DFS);
 const G_spin=getSpin(G_root,'url(#grdBtn)',1,3,W,H,false);
 G_spin.anim(true);
-$('full-screen').onclick=function(){getFS();};
+//$('full-screen').onclick=function(){getFS();};
+$('full-screen').onclick = getFS;
 FNC_fs=function(){
  if(IS_fs===true){
   document.documentElement.style.background='radial-gradient(circle at center, white 0%, white 70%, #eee8aa 100%)';
