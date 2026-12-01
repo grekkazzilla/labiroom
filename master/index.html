@@ -239,7 +239,7 @@ var dataPic='M 11.1 0 C 8 0 5.3 1.2 3.2 3.2 C 1.2 5.2 0 8 0 11.1 L 0 92.4 C 0 95
 var pic=getPic('picTurn',G_root,W/2-75,-400,150,100,[1.75,'url(#grdPale)','none',0],['transparent','red',0,0],false,dataPic);
 FNC_fs=function(){
  if(IS_fs===true){
-  if(window.innerWidth<window.innerHeight) showG('picTurn')
+  if(window.innerWidth<window.innerHeight && window.innerHeight<800) showG('picTurn')
  }
  else{
   hideG('picTurn')

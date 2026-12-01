@@ -222,15 +222,7 @@
 const W=400;
 const H=600;
 const SVG_arena=document.getElementById('play-arena');
-//SVG_arena.style.background='radial-gradient(green 0%, green 50%, darkgreen 100%)';
 SVG_arena.setAttribute('viewBox', '0 0 '+W+' '+H);
-SVG_arena.isMaxWH=false;
-if(SVG_arena.isMaxWH===true){ // for the fullscreen toggler
- SVG_arena.sMaxW=W+'px';
- SVG_arena.sMaxH=H+'px';
- SVG_arena.style.maxWidth=SVG_arena.sMaxW;
- SVG_arena.style.maxHeight=SVG_arena.sMaxH;
-}
 const DFS=$$(SVG_arena,'defs')
 const G_root=$('arena-root');
 getLinGrad('grdPale','#fff','#eee8aa',1,1,DFS);
@@ -238,6 +230,14 @@ const G_spin=getSpin(G_root,'url(#grdPic)',1,3,W,H,false);
 G_spin.anim(true);
 $('full-screen').onclick=function(){getFS();};
 getPaint(DFS);
+FNC_fs=function(){
+ if(IS_fs===true){
+  document.documentElement.style.background='radial-gradient(circle at center, white 0%, white 70%, #eee8aa 100%)';
+ }
+ else{
+  document.documentElement.style.background='';
+ }
+}
 </script>
 
 <script src='script.js'></script>

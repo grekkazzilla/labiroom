@@ -20,7 +20,7 @@ FNC_fs=function(){
  if(IS_fs===true){
   document.documentElement.style.background='radial-gradient(circle at center, white 0%, white 70%, #eee8aa 100%)';
   SVG_arena.style.overflow='visible';
-  if(window.innerWidth<window.innerHeight) showG('picTurn')
+  if(window.innerWidth<window.innerHeight && window.innerHeight<800) showG('picTurn')
  }
  else{
   document.documentElement.style.background='';
