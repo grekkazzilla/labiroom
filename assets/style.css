@@ -8,7 +8,6 @@ h1{font-size:20px;background:#bdb76d;padding:5px 10px;color:#fff;border-radius:7
 h2{font-size:19px;border:1.5px solid #bdb76d;padding:2px 10px;color:#bdb76d;border-radius:7px;}
 
 svg{display:block;margin:0 auto 10px auto;border:0px solid #c0c0c0;overflow:hidden;}
-svg.fs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100vw;height:100dvh;margin:0 !important;}
 
 button{padding:0 5px 0 5px;}
 
@@ -155,8 +154,7 @@ footer div{font-size:20px;}
 #head-with-gears{margin-right:10px;}
 #write-a-mail-button{width:60px;height:50px;display:block;}
 
-/* in coop with js fading full screen */
-header, main, footer, #play-arena {   /* id арены — ваш реальный */
-  transition: opacity .2s ease;
-}
+/* in coop with js fading full screen : ZoomAndFS.js*/
+header,main,footer,#play-arena{transition:opacity .2s ease;}
+svg.fs{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:100vw;height:100dvh;margin:0 !important;}
 
