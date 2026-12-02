@@ -67,6 +67,10 @@ function run(){
 }
 // *******************************************************************************************
 function moveBack(){
+ if(btnThink.isOn===true){
+  hideG('btnThink');
+  showG('btnEnd');
+ }
  for(var i in A_spot) A_spot[i].aUnit=new Array();
  A_state.pop();
  var data=A_state.pop();
