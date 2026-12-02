@@ -218,8 +218,6 @@ span.ita{font-style:italic;}
  <a href='mailto:hello@labiroom.ru'><svg id='write-a-mail-button'></svg></a>
 </footer>
 
-</body>
-
 <script>
 const W=1775;
 const H=1055;
@@ -245,6 +243,11 @@ FNC_fs=function(){
   hideG('picTurn')
  }
 }
+setInterval(function () {
+    if (typeof ym === 'function') {
+      ym(114252557, 'reachGoal', 'still_playing');
+    }
+  }, 60000);
 </script>
 
 <script src="../assets/HeaderAndFooter.js?v=1796108937"></script>
@@ -260,4 +263,5 @@ FNC_fs=function(){
 <script src='won.js?v=7'></script>
 <script src='init.js?v=7'></script>
 
+</body>
 </html>
