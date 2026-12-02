@@ -5,7 +5,11 @@ let currentNum = null; // выбранная цифра (0 = ничего не �
 
 function markButtons() {
   numButtons.forEach(btn => {
-    btn.style.background = (+btn.dataset.num === currentNum) ? '#ffe0b2' : '';
+    //btn.style.background = (+btn.dataset.num === currentNum) ? '#ffe0b2' : '';
+    var rect = btn.getElementsByTagName('rect')[0];
+    rect.setAttribute('stroke', (+btn.dataset.num === currentNum) ? '#333' : '#eee8aa');
+
+    
   });
 }
 
@@ -27,7 +31,7 @@ numButtons.forEach(btn => {
 
 // --- Input: board ---
 
-SVG_arena.addEventListener('click', e => {
+G_board.addEventListener('click', e => {
   if (isSolved()) return; // игра окончена — клики не работают
 
   const cell = e.target.closest('g');
@@ -78,7 +82,9 @@ function newGame() {
   localStorage.removeItem('sudoku_board');
   localStorage.removeItem('sudoku_currentNum');
 
-  loadPuzzle(generatePuzzle(50));
+  //loadPuzzle(generatePuzzle(50));
+	console.log(HOLES);
+  loadPuzzle(generatePuzzle(HOLES));
   renderAll();
 }
 
@@ -101,3 +107,18 @@ if (savedNum !== null) {
 
 renderAll();
 
+BTN_hint.addEventListener('click', () => {
+  const hint = useHint();
+
+  if (hint) {
+    console.log(`Подсказка: клетка [${hint.r + 1}, ${hint.c + 1}] = ${hint.value}`);
+    // подсветим клетку, чтобы игрок видел, куда открыли цифру
+    const cellEl = document.querySelector(
+      `.cell[data-r="${hint.r}"][data-c="${hint.c}"]`
+    );
+    if (cellEl) cellEl.classList.add('hinted');
+    renderAll(); // твоя функция перерисовки доски — имя подставь своё
+  } else {
+    console.log('Пустых клеток не осталось — поле заполнено.');
+  }
+});
