@@ -5,15 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Судоку: классическая головоломка</title>
 <meta name="description" content="Уровни сложности, подсказки и сохранение игры. Гарантировано единственное решение.">
-<script src="../assets/YaMetrika.js"></script>
+<script src="../assets/YaMetrika.js?v=1796337149"></script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel='stylesheet' href="../assets/style.css?v=1796108937">
+<link rel='stylesheet' href="../assets/style.css?v=1796337149">
 <style>#play-arena{overflow:visible;}</style>
-<script src="../assets/Aux.js?v=1796059916"></script>
-<script src="../assets/DrawSVG.js?v=1796108937"></script>
-<script src="../assets/ZoomAndFS.js?v=1796059916"></script>
+<script src="../assets/Aux.js?v=1796337149"></script>
+<script src="../assets/DrawSVG.js?v=1796337149"></script>
+<script src="../assets/ZoomAndFS.js?v=1796337149"></script>
 </head>
 
 <body>
@@ -30,6 +30,7 @@
    <li><a href='../master/'>Пасьянс Мастерский</a></li>	
    <li><a href='../chess-variants/'>Шахматы</a></li>	
    <li><a href='../aforizbuka/'>Игра со словами</a></li>	
+   <li><a href='../sudoku/'>Судоку</a></li>	
   </ul>
  </nav>
 </header>
@@ -47,22 +48,14 @@
 
 <h2>Об игре</h2>
 <p>
+В судоку нет удачи: есть только логика и терпение.
+Одна неверная цифра ломает всю гармонию — как в жизни.
+Брось себе вызов.
+Попробуй пройти головоломку без единой ошибки! 💪 😎
+</p>
+<p>Судоку — это тишина, которую слышно в цифрах.</p>
 
-«Судоку — тишина, которую слышно в цифрах».
-«В судоку нет удачи: есть только логика и терпение».
-«Одна неверная цифра ломает всю гармонию — как в жизни».
-«Судоку учит: порядок рождается из ограничений».
-«Решение приходит не к тому, кто спешит, а к тому, кто замечает».
-
-Классическое судоку онлайн: расставьте  Игра сразу, без регистрации и рекламы, на полный экран.
-Готов бросить себе вызов? 😎
-Sudoku — это не просто цифры в клеточках, а настоящая битва умов!
-Сетка 9×9, девять блоков 3×3 — и только твоя логика решает,
-сможешь ли ты расставить все цифры от 1 до 9 так,
-чтобы ни одна не повторилась ни в строке, ни в столбце, ни в квадрате.
-Никаких вычислений — только холодный расчёт и чуть-чуть интуиции.
-Прими вызов: проверь, насколько острый у тебя ум —
-и попробуй пройти головоломку без единой ошибки! 💪
+<p>
 </p>
 
 </main>
@@ -78,6 +71,7 @@ Sudoku — это не просто цифры в клеточках, а нас�
    <li><a href='../master/'>Пасьянс Мастерский</a></li>	
    <li><a href='../chess-variants/'>Шахматы</a></li>	
    <li><a href='../aforizbuka/'>Игра со словами</a></li>	
+   <li><a href='../sudoku/'>Судоку</a></li>	
   </ul>
  </nav>
  <svg id='head-with-gears'></svg>
@@ -90,7 +84,7 @@ Sudoku — это не просто цифры в клеточках, а нас�
 
 <script>
 const W=450;
-const H=570;
+const H=650;
 const SVG_arena=document.getElementById('play-arena');
 SVG_arena.setAttribute('viewBox', '0 0 '+W+' '+H);
 const DFS=$$(SVG_arena,'defs')
@@ -114,6 +108,6 @@ FNC_fs=function(){
 <script src='model.js'></script>
 <script src='view.js'></script>
 <script src='controller.js'></script>
-<script src="../assets/HeaderAndFooter.js?v=1796108937"></script>
+<script src="../assets/HeaderAndFooter.js?v=1796337149"></script>
 
 </html>

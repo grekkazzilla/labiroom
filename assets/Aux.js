@@ -1,3 +1,5 @@
+window.isProd=false;
+window.isDev!=window.isProd;
 // ***** aux.js : get a random number from a range
 function getRand(min,max){return Math.floor(Math.random()*(max-min+1))+min;}
 // ***** aux.js : shuffle an array randomly

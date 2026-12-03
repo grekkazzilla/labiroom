@@ -59,11 +59,12 @@ function getStyle(elm,clrFill,clrStroke,wStroke){
  elm.setAttribute('stroke',clrStroke);
  elm.setAttribute('stroke-width',wStroke);}
 
-function getText(sTxt,gRoot,x,y,clrFill,sHor){
+function getText(sTxt,gRoot,x,y,clrFill,sHor,nFontSize){
  var txt=getElem(gRoot,'text');
  txt.setAttribute('x',x);
  txt.setAttribute('y',y);
- txt.setAttribute('font-size','20px');
+ if(nFontSize==undefined) nFontSize=20;
+ txt.setAttribute('font-size',nFontSize+'px');
  txt.setAttribute('fill',clrFill);
  txt.setAttribute('font-family','sans-serif,Arial');
  txt.setAttribute('text-anchor',sHor);
@@ -188,10 +189,10 @@ function turnG(arg,r,isSet){
  if(isSet===true) arg.r=r;
 }
 
-function midG(arg){
+function midG(arg,sAxis){
  if(typeof arg=='string') arg=document.getElementById(arg);
- if(arg.x===null) arg.x=(arg.parentNode.w-arg.getBBox().width*arg.z)/2;
- if(arg.y===null) arg.y=(arg.parentNode.h-arg.getBBox().height*arg.z)/2;
+ if(sAxis=='x' || sAxis=='xy') arg.x=(arg.parentNode.w-arg.getBBox().width*arg.z)/2;
+ if(sAxis=='y' || sAxis=='xy') arg.y=(arg.parentNode.h-arg.getBBox().height*arg.z)/2;
  arg.setAttribute('transform','translate('+arg.x+','+arg.y+') scale('+arg.z+')');
 }
 
@@ -429,6 +430,8 @@ if(dataPic!==null){
 
 if(dTxt!==null){
  var sPos=dTxt[2];
+ if(dTxt.length>3) var nFontSize=dTxt[3];
+ else nFontSize=undefined;
  var sA=dTxt[0][0],xA=0,yA=0;
  if(dTxt[0][1]==null || dTxt[0][1][0]==null) xA=w/2;
  else xA=dTxt[0][1][0];
@@ -436,7 +439,7 @@ if(dTxt!==null){
   if(dTxt[1]===null) yA=h/2;
   else yA=h/3.2;}
  else yA=dTxt[0][1][1];
- getText(sA,btn,xA,yA,'transparent',sPos);
+ getText(sA,btn,xA,yA,'transparent',sPos,nFontSize);
  if(dTxt[1]!==null){
   var sB=dTxt[1][0],xB=0,yB=0;
   if(dTxt[1][1]==null || dTxt[1][1][0]==null) xB=w/2;
@@ -487,7 +490,7 @@ function setButton(btn,ctg){
     aTxt[i].setAttribute('fill','url(#grdPic)');
     btn.aOn.push(['text',i,'fill','url(#grdPic)','#fff'])
    }
-   if(ctg.charAt(3)=='b'){ 
+   else if(ctg.charAt(3)=='b'){ 
     aTxt[i].setAttribute('fill','url(#grdPale)');
     btn.aOn.push(['text',i,'fill','url(#grdPale)','#fff'])
    }
@@ -506,6 +509,13 @@ function setButton(btn,ctg){
     aPth[i].setAttribute('fill','url(#grdPale)');
     btn.aOn.push(['path',i,'fill','url(#grdPale)','#fff'])
    }
+  }
+  var aTxt=btn.getElementsByTagName('text');
+  for(var i=0;i<aTxt.length;i++){
+   if(ctg.charAt(3)=='a'){ 
+    aTxt[i].setAttribute('fill','url(#grdPale)');
+    btn.aOn.push(['text',i,'fill','url(#grdPale)','#fff'])
+   } 
   }
  }
 }
@@ -608,7 +618,7 @@ pth.setAttribute('filter','url(#blr8)');
 getPath(g,0,0,1,'#fff','none',0,'M 37.40625 0 C 16.69923 0 0 20.35021 0 45.65625 L 0 164.34375 C 0 189.64979 16.69923 210 37.40625 210 L 262.59375 210 C 283.30077 210 300 189.64979 300 164.34375 L 300 45.65625 C 300 20.35021 283.30077 0 262.59375 0 L 37.40625 0 z M 110.0625 24 L 188.0625 24 C 233.3625 24 270 60.3 270 105 C 270 149.7 233.3625 186 188.0625 186 L 110.0625 186 C 65.9625 186 30 149.7 30 105 C 30 60.3 65.9625 24 110.0625 24 z');
 getCrl(g,115,105,65,'url(#grdSilver)','none',0);
 getCrl(g,115,105,45,'url(#grdSilverRvs)','none',0);
-getText(strLabel,tgl,xText,yText,'url(#grdSilver)',strAnchor); // 60 27 left usually
+getText(strLabel,tgl,xText,yText,'url(#grdSilver)',strAnchor,nFontSize); // 60 27 left usually
 tgl.isOn=false;
 tgl.isLock=false;
 tgl.isUnlock=false;

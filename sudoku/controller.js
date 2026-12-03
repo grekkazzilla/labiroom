@@ -7,8 +7,11 @@ function markButtons() {
   numButtons.forEach(btn => {
     //btn.style.background = (+btn.dataset.num === currentNum) ? '#ffe0b2' : '';
     var rect = btn.getElementsByTagName('rect')[0];
-    rect.setAttribute('stroke', (+btn.dataset.num === currentNum) ? '#333' : '#eee8aa');
+    //rect.setAttribute('fill', (+btn.dataset.num === currentNum) ? '#bdb76d' : 'transparent');
+    rect.setAttribute('stroke', (+btn.dataset.num === currentNum) ? '#333' : '#bdb76d');
 
+    var txt = btn.getElementsByTagName('text')[0];
+    txt.setAttribute('fill', (+btn.dataset.num === currentNum) ? '#333' : '#bdb76d');
     
   });
 }
@@ -83,7 +86,6 @@ function newGame() {
   localStorage.removeItem('sudoku_currentNum');
 
   //loadPuzzle(generatePuzzle(50));
-	console.log(HOLES);
   loadPuzzle(generatePuzzle(HOLES));
   renderAll();
 }
@@ -102,23 +104,43 @@ if (savedNum !== null) {
   currentNum = savedNum;
   markButtons();
 } else {
-  loadPuzzle(generatePuzzle(50));
+  loadPuzzle(generatePuzzle(HOLES));
 }
 
 renderAll();
 
-BTN_hint.addEventListener('click', () => {
+/*BTN_hint.addEventListener('click', () => {
   const hint = useHint();
-
+  
   if (hint) {
     console.log(`Подсказка: клетка [${hint.r + 1}, ${hint.c + 1}] = ${hint.value}`);
     // подсветим клетку, чтобы игрок видел, куда открыли цифру
     const cellEl = document.querySelector(
       `.cell[data-r="${hint.r}"][data-c="${hint.c}"]`
     );
+
     if (cellEl) cellEl.classList.add('hinted');
-    renderAll(); // твоя функция перерисовки доски — имя подставь своё
+
+    renderAll();
+
+    let cellHinted = document.querySelector(
+      `[data-row="${hint.r}"][data-col="${hint.c}"]`
+    );
+    cellHinted.getElementsByTagName('text')[0].setAttribute('fill','green');
+
   } else {
     console.log('Пустых клеток не осталось — поле заполнено.');
   }
+});*/
+
+BTN_hint.addEventListener('click', () => {
+  const hint = useHint();
+  if (!hint) { console.log('Пустых клеток не осталось'); return; }
+
+  renderAll(); // клетки пересоздались, cellEls обновился в makeCell
+
+  const cell = cells[hint.r][hint.c]; // прямой доступ, никаких querySelector
+	
+  cell.querySelectorAll('rect')[0].style.fill = 'lightgreen';
+  cell.querySelector('text').style.fill = '#fff';
 });

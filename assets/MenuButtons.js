@@ -163,46 +163,44 @@ btn.onclick=function(){
 }
 
 // ******************** SUDOKU ******************* //
-/*var aLink=document.getElementById('aSudoku');
-var wSvg=75;
-var svg=createSVG(aLink,wSvg,wSvg,false);
-var wBtn=70
-var btn=getG(svg,2,2,1,true,'btnSudoku');
+var svg=$('sudoku-button');
+var btn=getG(svg,2,2,1,true);
 getRect(btn,0,0,wBtn,wBtn,7,'url(#grdPale)','url(#grdBtn)',1);
 btn.lin_0=getLin(btn,23.33,5,23.33,65,'#bdb76d',1);
 btn.lin_1=getLin(btn,46.67,5,46.67,65,'#bdb76d',1);
 btn.lin_2=getLin(btn,5,23.33,65,23.33,'#bdb76d',1);
 btn.lin_3=getLin(btn,5,46.67,65,46.67,'#bdb76d',1);
-getTxt('3',btn,35,12,'url(#grdPic)','middle').setAttribute('font-size','20px');
-getTxt('7',btn,13,35,'url(#grdPic)','middle').setAttribute('font-size','20px');
-getTxt('9',btn,58,58,'url(#grdPic)','middle').setAttribute('font-size','20px');
-getTxt('5',btn,35,35,'url(#grdRed)','middle').setAttribute('font-size','20px');
+getText('3',btn,35,12,'url(#grdPic)','middle').setAttribute('font-size','20px');
+getText('7',btn,13,35,'url(#grdPic)','middle').setAttribute('font-size','20px');
+getText('9',btn,58,58,'url(#grdPic)','middle').setAttribute('font-size','20px');
+getText('5',btn,35,35,'url(#grdRed)','middle').setAttribute('font-size','20px');
 btn.aTxt=btn.getElementsByTagName('text');
 btn.style.cursor='pointer';
 btn.onclick=function(){
  if(IS_lock===false){
   IS_lock=true;
-  $$('rect',this).setAttribute('fill','#bdb76d');  
-  $$('rect',this).setAttribute('stroke','#bdb76d');  
+  $$(this,'rect').setAttribute('fill','#bdb76d');  
+  $$(this,'rect').setAttribute('stroke','#bdb76d');  
   this.lin_0.setAttribute('stroke','#fff');  
   this.lin_1.setAttribute('stroke','#fff');  
   this.lin_2.setAttribute('stroke','#fff');  
   this.lin_3.setAttribute('stroke','#fff');  
   for(var i=0;i<4;i++) this.aTxt[i].setAttribute('fill','#fff');  
   setTimeout(function(){
-   var btn=$('btnSudoku');
-   $$('rect',btn).setAttribute('fill','url(#grdPale)');  
-   $$('rect',btn).setAttribute('stroke','url(#grdBtn)');  
+   var btn=$$('sudoku-button','g');
+   $$(btn,'rect').setAttribute('fill','url(#grdPale)');  
+   $$(btn,'rect').setAttribute('stroke','url(#grdBtn)');  
    btn.lin_0.setAttribute('stroke','#bdb76d');  
    btn.lin_1.setAttribute('stroke','#bdb76d');  
    btn.lin_2.setAttribute('stroke','#bdb76d');
    btn.lin_3.setAttribute('stroke','#bdb76d');  
    for(var i=0;i<3;i++) btn.aTxt[i].setAttribute('fill','url(#grdPic)');  
    btn.aTxt[3].setAttribute('fill','url(#grdRed)');  
+   window.location.href='sudoku/';
    IS_lock=false;
   },250);
  }
-}*/
+}
 // ******************** MEMOPIC ******************* //
 /*var aLink=document.getElementById('aMemopic');
 var wSvg=75;
