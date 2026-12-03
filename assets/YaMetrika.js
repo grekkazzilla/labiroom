@@ -12,8 +12,10 @@ if (window.isProd !== true) return;
 
 });
 
+/*
 setInterval(function () {
  if (typeof ym === 'function' && window.IS_prod === true){
   ym(114252557, 'reachGoal', 'still_playing');
  }
 }, 60000);
+*/
